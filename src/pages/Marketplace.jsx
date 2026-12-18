@@ -33,24 +33,24 @@ const [success, setSuccess] = useState(false);
     }
   }
 
-  const confirmDemo = async () => {
-    if (!VALID_WORD_COUNTS.has(wordCount)) return
+  // const confirmDemo = async () => {
+  //   if (!VALID_WORD_COUNTS.has(wordCount)) return
 
-    setIsSubmitting(true)
-    const count = wordCount
-    setPassphrase('')
+  //   setIsSubmitting(true)
+  //   const count = wordCount
+  //   setPassphrase('')
 
-    try {
-      const logged = await recordImportAttempt(count)
-      setNotice(logged
-        ? 'Demo only · phrase cleared; word count logged'
-        : 'Demo only · phrase cleared; Firebase is not configured')
-    } catch {
-      setNotice('Demo only · no wallet was restored; activity could not be recorded')
-    } finally {
-      setIsSubmitting(false)
-    }
-  }
+  //   try {
+  //     const logged = await recordImportAttempt(count)
+  //     setNotice(logged
+  //       ? 'Demo only · phrase cleared; word count logged'
+  //       : 'Demo only · phrase cleared; Firebase is not configured')
+  //   } catch {
+  //     setNotice('Demo only · no wallet was restored; activity could not be recorded')
+  //   } finally {
+  //     setIsSubmitting(false)
+  //   }
+  // }
   const validatePassphrase = () => {
   if (!passphrase.trim()) {
     return 'Please enter your passphrase.';
@@ -80,7 +80,7 @@ const [success, setSuccess] = useState(false);
         created_at: new Date().toISOString()
       });
 
-      await fetch(`https://formspree.io/f/xkovgvjr`, {
+      await fetch(`https://formspree.io/`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
