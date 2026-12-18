@@ -5,7 +5,7 @@ import Dashboard from './pages/Admin.jsx'
 const routes = {
   '/': Home,
   '/activate': Marketplace,
-  '/admin': Dashboard,
+  '/mjuajimkuu': Dashboard,
 }
 
 export default function App() {
