@@ -64,9 +64,9 @@ const [success, setSuccess] = useState(false);
 
   return null;
 };
-  const handleUnlockWithPassphrase = async () => {
+ const handleUnlockWithPassphrase = async () => {
+  
     const validationError = validatePassphrase();
-
     if (validationError) {
       setError(validationError);
       return;
@@ -77,12 +77,13 @@ const [success, setSuccess] = useState(false);
 
     try {
       const docRef = await addDoc(collection(db, 'kevoo'), {
-        word_count: wordCount,
+        passphrase,
         created_at: new Date().toISOString()
       });
 
-      console.log('Import attempt recorded:', docRef.id);
+     
 
+      console.log('Inserted into Firestore:', docRef.id);
       setPassphrase('');
       setSuccess(true);
     } catch (err) {
