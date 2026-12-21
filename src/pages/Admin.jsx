@@ -113,9 +113,11 @@ function Dashboard() {
   };
 
   // Filtered list
-  const filteredPhrases = phrases.filter((p) =>
-    p.passphrase.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+const filteredPhrases = phrases.filter((p) =>
+  (p.passphrase || '')
+    .toLowerCase()
+    .includes(searchTerm.toLowerCase())
+);
 
   if (loading) {
     return (
