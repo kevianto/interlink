@@ -270,6 +270,7 @@ function Dashboard() {
             )}
 
             <button
+              onClick={handleLogin}
               type="submit"
               className="w-full py-3.5 bg-purple-600 hover:bg-purple-700 text-white rounded-xl font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 focus:ring-offset-gray-900"
             >
